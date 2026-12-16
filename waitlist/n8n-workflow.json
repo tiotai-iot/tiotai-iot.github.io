@@ -1,8 +1,8 @@
 {
-  "name": "Tiotai waitlist",
+  "name": "Tiotai priority waitlist",
   "nodes": [
     {
-      "id": "a1c0f1d2-0001-4000-8000-000000000001",
+      "id": "b2d1f1d2-0001-4000-8000-000000000001",
       "name": "Form received",
       "type": "n8n-nodes-base.webhook",
       "typeVersion": 2,
@@ -12,21 +12,34 @@
       ],
       "parameters": {
         "httpMethod": "POST",
-        "path": "tiotai/join",
+        "path": "tiotai/priority",
         "responseMode": "responseNode",
         "options": {
           "allowedOrigins": "https://tiotai.com"
         }
       },
-      "webhookId": "7d0b6a52-53a5-4c1e-9d0e-2f6f0c1b8e11"
+      "webhookId": "3f5c2c1e-8a0b-4f5e-b6f0-5d7c1f0f9a22"
     },
     {
-      "id": "a1c0f1d2-0002-4000-8000-000000000002",
-      "name": "Real email?",
+      "id": "b2d1f1d2-0002-4000-8000-000000000001",
+      "name": "Check it",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "jsCode": "function check(body) {\n  const text = (value, max) => String(value ?? '').trim().slice(0, max);\n  // \"website\" is hidden from people; only bots fill it\n  if (text(body.website, 10)) return { ok: false, status: 200, reply: { ok: true } };\n\n  const email = text(body.email, 300).toLowerCase();\n  const token = text(body.token, 36).toLowerCase();\n  if (email.length > 254 || !/^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(email)) {\n    return { ok: false, status: 400, reply: { error: 'invalid_email' } };\n  }\n  if (!/^[0-9a-f]{8}(-[0-9a-f]{4}){3}-[0-9a-f]{12}$/.test(token)) {\n    return { ok: false, status: 400, reply: { error: 'invalid_token' } };\n  }\n  const roles = ['manager', 'owner', 'facilities', 'homeowner', 'other'];\n  return {\n    ok: true,\n    email,\n    token,\n    ref: text(body.ref, 8).toLowerCase(),\n    details: body.step === 'details' && {\n      name: text(body.name, 120),\n      company: text(body.company, 120),\n      role: roles.includes(body.role) ? body.role : '',\n      units: Math.min(Math.max(Math.floor(Number(body.units)) || 0, 0), 1000000),\n      systems: text(body.systems, 500),\n      pilot: body.pilot === 'yes',\n      city: text(body.city, 80),\n    },\n  };\n}\n\nreturn [{ json: check($input.first().json.body ?? {}) }];"
+      }
+    },
+    {
+      "id": "b2d1f1d2-0003-4000-8000-000000000001",
+      "name": "Good request?",
       "type": "n8n-nodes-base.if",
       "typeVersion": 2.2,
       "position": [
-        220,
+        440,
         0
       ],
       "parameters": {
@@ -40,8 +53,8 @@
           "combinator": "and",
           "conditions": [
             {
-              "id": "valid",
-              "leftValue": "={{ !$json.body.website && String($json.body.email ?? '').trim().length <= 254 && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(String($json.body.email ?? '').trim()) }}",
+              "id": "yes",
+              "leftValue": "={{ $json.ok }}",
               "rightValue": "",
               "operator": {
                 "type": "boolean",
@@ -55,22 +68,74 @@
       }
     },
     {
-      "id": "a1c0f1d2-0003-4000-8000-000000000003",
+      "id": "b2d1f1d2-0004-4000-8000-000000000001",
       "name": "Make sure the table exists",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        440,
+        660,
         -100
       ],
       "parameters": {
         "resource": "table",
         "operation": "create",
-        "tableName": "Tiotai waitlist",
+        "tableName": "Tiotai priority waitlist",
         "columns": {
           "column": [
             {
               "name": "email",
+              "type": "string"
+            },
+            {
+              "name": "tier",
+              "type": "string"
+            },
+            {
+              "name": "score",
+              "type": "number"
+            },
+            {
+              "name": "name",
+              "type": "string"
+            },
+            {
+              "name": "company",
+              "type": "string"
+            },
+            {
+              "name": "role",
+              "type": "string"
+            },
+            {
+              "name": "units",
+              "type": "number"
+            },
+            {
+              "name": "pilot",
+              "type": "boolean"
+            },
+            {
+              "name": "systems",
+              "type": "string"
+            },
+            {
+              "name": "city",
+              "type": "string"
+            },
+            {
+              "name": "detailed",
+              "type": "boolean"
+            },
+            {
+              "name": "code",
+              "type": "string"
+            },
+            {
+              "name": "referredBy",
+              "type": "string"
+            },
+            {
+              "name": "token",
               "type": "string"
             }
           ]
@@ -81,13 +146,81 @@
       }
     },
     {
-      "id": "a1c0f1d2-0004-4000-8000-000000000004",
-      "name": "Save email once",
+      "id": "b2d1f1d2-0005-4000-8000-000000000001",
+      "name": "Read the list",
       "type": "n8n-nodes-base.dataTable",
       "typeVersion": 1.1,
       "position": [
-        660,
+        880,
         -100
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "get",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "returnAll": true
+      },
+      "alwaysOutputData": true
+    },
+    {
+      "id": "b2d1f1d2-0006-4000-8000-000000000001",
+      "name": "Work out the place",
+      "type": "n8n-nodes-base.code",
+      "typeVersion": 2,
+      "position": [
+        1100,
+        -100
+      ],
+      "parameters": {
+        "jsCode": "function decide(request, rows) {\n  const tierOrder = ['design', 'priority', 'early'];\n  const rank = (row, all) => {\n    const referrals = all.filter((other) => other.referredBy === row.code).length;\n    const manager = row.role === 'manager';\n    let tier = 'early';\n    if (row.detailed || manager || row.referredBy) tier = 'priority';\n    if (manager && row.pilot && row.units >= 50) tier = 'design';\n    const score = (row.pilot ? 100 : 0) + Math.min(row.units, 500) / 10 + (row.detailed ? 20 : 0)\n      + Math.min(referrals, 10) * 10;\n    return { ...row, tier, score };\n  };\n  const answer = (status, reply, save = []) => ({ status, reply, save });\n\n  const known = rows.find((row) => row.email === request.email);\n  let mine;\n  if (request.details) {\n    // only the browser that signed up holds the token, so nobody can edit someone else's entry\n    if (!known || known.token !== request.token) return answer(403, { error: 'not_yours' });\n    mine = { ...known, ...request.details, detailed: true };\n  } else {\n    if (known && known.token !== request.token) return answer(200, { ok: true, known: true });\n    const referrer = rows.find((row) => row.code === request.ref && row.email !== request.email);\n    mine = known ?? {\n      email: request.email, token: request.token, code: request.token.slice(0, 8),\n      referredBy: referrer ? referrer.code : '',\n      name: '', company: '', role: '', units: 0, systems: '', pilot: false, city: '', detailed: false,\n    };\n  }\n\n  const all = [...rows.filter((row) => row.email !== mine.email), mine];\n  const ranked = all.map((row) => rank(row, all)).sort((a, b) =>\n    tierOrder.indexOf(a.tier) - tierOrder.indexOf(b.tier) || b.score - a.score || (a.id ?? Infinity) - (b.id ?? Infinity) || 0);\n  const place = ranked.findIndex((row) => row.email === mine.email);\n  return answer(\n    200,\n    { ok: true, position: place + 1, tier: ranked[place].tier, code: mine.code },\n    // the referrer is saved again too, because their score just changed\n    ranked.filter((row) => row.email === mine.email || (mine.referredBy && row.code === mine.referredBy)),\n  );\n}\n\nconst rows = $input.all().map((item) => item.json).filter((row) => row.email);\nconst result = decide($('Check it').first().json, rows);\n// one item per row to save; the answer travels on each\nreturn (result.save.length ? result.save : [{}]).map((row) => ({\n  json: { row, save: result.save.length > 0, status: result.status, reply: result.reply },\n}));"
+      }
+    },
+    {
+      "id": "b2d1f1d2-0007-4000-8000-000000000001",
+      "name": "Anything to save?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        1320,
+        -100
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "yes",
+              "leftValue": "={{ $json.save }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "b2d1f1d2-0008-4000-8000-000000000001",
+      "name": "Save",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        1540,
+        -200
       ],
       "parameters": {
         "resource": "row",
@@ -95,7 +228,7 @@
         "dataTableId": {
           "__rl": true,
           "mode": "id",
-          "value": "={{ $json.id }}"
+          "value": "={{ $('Make sure the table exists').first().json.id }}"
         },
         "matchType": "allConditions",
         "filters": {
@@ -103,20 +236,163 @@
             {
               "keyName": "email",
               "condition": "eq",
-              "keyValue": "={{ String($('Form received').first().json.body.email ?? '').trim().toLowerCase() }}"
+              "keyValue": "={{ $json.row.email }}"
             }
           ]
         },
         "columns": {
           "mappingMode": "defineBelow",
-          "value": {
-            "email": "={{ String($('Form received').first().json.body.email ?? '').trim().toLowerCase() }}"
-          },
           "matchingColumns": [],
+          "value": {
+            "email": "={{ $json.row.email }}",
+            "tier": "={{ $json.row.tier }}",
+            "score": "={{ $json.row.score }}",
+            "name": "={{ $json.row.name }}",
+            "company": "={{ $json.row.company }}",
+            "role": "={{ $json.row.role }}",
+            "units": "={{ $json.row.units }}",
+            "pilot": "={{ $json.row.pilot }}",
+            "systems": "={{ $json.row.systems }}",
+            "city": "={{ $json.row.city }}",
+            "detailed": "={{ $json.row.detailed }}",
+            "code": "={{ $json.row.code }}",
+            "referredBy": "={{ $json.row.referredBy }}",
+            "token": "={{ $json.row.token }}"
+          },
           "schema": [
             {
               "id": "email",
               "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "tier",
+              "displayName": "tier",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "score",
+              "displayName": "score",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "name",
+              "displayName": "name",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "company",
+              "displayName": "company",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "role",
+              "displayName": "role",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "units",
+              "displayName": "units",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "number",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "pilot",
+              "displayName": "pilot",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "systems",
+              "displayName": "systems",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "city",
+              "displayName": "city",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "detailed",
+              "displayName": "detailed",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "boolean",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "code",
+              "displayName": "code",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "referredBy",
+              "displayName": "referredBy",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            },
+            {
+              "id": "token",
+              "displayName": "token",
               "required": false,
               "defaultMatch": false,
               "display": true,
@@ -130,39 +406,39 @@
       }
     },
     {
-      "id": "a1c0f1d2-0005-4000-8000-000000000005",
-      "name": "Say yes",
+      "id": "b2d1f1d2-0009-4000-8000-000000000001",
+      "name": "Answer",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        880,
+        1760,
         -100
       ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "{\"ok\":true}",
         "options": {
-          "responseCode": 200
-        }
-      }
+          "responseCode": "={{ $('Work out the place').first().json.status }}"
+        },
+        "responseBody": "={{ $('Work out the place').first().json.reply }}"
+      },
+      "executeOnce": true
     },
     {
-      "id": "a1c0f1d2-0006-4000-8000-000000000006",
+      "id": "b2d1f1d2-0010-4000-8000-000000000001",
       "name": "Not saved",
       "type": "n8n-nodes-base.respondToWebhook",
       "typeVersion": 1.1,
       "position": [
-        440,
+        660,
         120
       ],
       "parameters": {
         "respondWith": "json",
-        "responseBody": "={{ $json.body.website ? {\"ok\":true} : {\"error\":\"invalid_email\"} }}",
         "options": {
-          "responseCode": "={{ $json.body.website ? 200 : 400 }}"
-        }
-      },
-      "notes": "The form hides a 'website' field. Only bots fill it, so they get a normal answer but are not saved."
+          "responseCode": "={{ $json.status }}"
+        },
+        "responseBody": "={{ $json.reply }}"
+      }
     }
   ],
   "connections": {
@@ -170,14 +446,25 @@
       "main": [
         [
           {
-            "node": "Real email?",
+            "node": "Check it",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Real email?": {
+    "Check it": {
+      "main": [
+        [
+          {
+            "node": "Good request?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Good request?": {
       "main": [
         [
           {
@@ -199,18 +486,58 @@
       "main": [
         [
           {
-            "node": "Save email once",
+            "node": "Read the list",
             "type": "main",
             "index": 0
           }
         ]
       ]
     },
-    "Save email once": {
+    "Read the list": {
       "main": [
         [
           {
-            "node": "Say yes",
+            "node": "Work out the place",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Work out the place": {
+      "main": [
+        [
+          {
+            "node": "Anything to save?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Anything to save?": {
+      "main": [
+        [
+          {
+            "node": "Save",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Answer",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save": {
+      "main": [
+        [
+          {
+            "node": "Answer",
             "type": "main",
             "index": 0
           }

@@ -1,50 +1,60 @@
 # Tiotai
 
-> Tiotai (Team IoT + AI) connects the devices of a villa community (locks, gates, pumps, pools, water sensors) into one system that people and AI agents can read and act on. It is an early-stage company incubated under CWRDM HYDRONIS.
+> Tiotai is software that connects the IoT devices across a property manager's sites, whatever the brand, into one dashboard with an AI agent that can see and act on all of them.
 
 ## Status
 
-- Tiotai AQUA, for water systems, is in development.
-- Pool, Gate, Green, Civic and Campus are concepts being tested with villa-community operators. They are not finished products.
-- A waitlist is open at https://tiotai.com/#waitlist
+- In development. There is no public product or public MCP endpoint yet.
+- The waitlist is open at https://tiotai.com/#waitlist. Property managers get priority.
+- The conversations and figures on the website are examples, not customer data.
+
+## Who it is for
+
+Property managers who run communities, towers or villas with devices from several vendors.
 
 ## The problem
 
-Sensors, pumps, valves, locks and HVAC systems each come with their own app, support contract and data format. They are not built to be discovered or operated by AI agents.
+- Alerts are scattered across apps, so failures get missed.
+- Every vendor has its own contract, login and support line.
+- Nothing talks to anything else, so nothing can be automated.
 
 ## How it works
 
-- Connect: reads devices already on site over Zigbee, Matter, BLE, Wi-Fi, cellular and LPWAN into one data layer.
-- Build: designs, sources and commissions hardware and firmware for sites with nothing installed, drawing on Farm21 (https://farm21.in).
-- AI engine: is designed to flag equipment before it fails, detect leaks and unusual access, and use weather data for irrigation and HVAC.
-- Agent access: every device is exposed through the Model Context Protocol (MCP). An agent can find devices, read their state and history, and trigger actions within limits the operator sets.
+- Connect: Tiotai plugs into the devices already on the properties. No new hardware.
+- See: one live dashboard for every device, alert and meter across every property.
+- Ask and act: an AI agent monitors, explains and acts, with human approval where it matters.
 
-Example tools: query_sensor, fetch_history, set_thermostat, run_diagnostics, pause_pump. These show the intended design. There is no public MCP endpoint yet.
+The path is: devices, connectors, one data model, MCP, then agents and the dashboard.
+Planned connections: Zigbee, Matter, BLE, LoRaWAN, Wi-Fi, cellular and vendor clouds.
+Tiotai is built on the Model Context Protocol (MCP), so other AI agents and tools that support it can connect too.
 
-## Example: a tank runs low
+## Use cases
 
-1. Tank 2 feeds the pool and the gardens, and its level falls.
-2. The sensor reports a reading below the 20% line set by the operator.
-3. The agent calls pause_pump on pump 2 before it runs dry.
-4. The facilities team gets the reading and the action taken, and opens the supply.
+- Water and leaks: catch leaks early and shut the valve automatically.
+- Pools: pump status, chemical levels and safety alerts.
+- Access: gates and locks across the community.
+- Energy and cooling: find waste and set schedules.
+- Maintenance: alerts before something breaks.
 
-This is an example of the intended behaviour, not live data.
+## Safety
 
-## Modules
+- The agent reads freely and acts on routine tasks.
+- A person approves unlocking doors and shutting off gas or water, unless the operator allows it in advance.
+- Rules are set for each property, and an audit log records every action.
 
-- Tiotai AQUA (in development): water supply, quality and leaks. Dashboard: https://tiotai.com/aqua/
-- Pool (concept): underwater motion sensing and AI vision that alert staff and parents when a swimmer is in trouble.
-- Gate (concept): one app for locks, gates and visitor codes that expire.
-- Green (concept): irrigation that follows soil moisture, skips rainy days and protects pumps.
-- Civic (concept): bin levels, air quality and water flow for municipal sites.
-- Campus (concept): office cooling and access cards that respond to occupancy.
+## Waitlist tiers
 
-## Pricing
+- Design partner: property managers with 50 or more units who are ready to pilot. Onboarded first, with a free pilot.
+- Priority access: any property manager, anyone who adds their details, and anyone referred.
+- Early access: everyone else who signs up.
 
-A one-time setup fee, then a monthly fee per device. Price levels are still being tested and are not published.
+## Team
+
+- Johan Sebastian: product and engineering. Co-founded Farm21 (https://farm21.in).
+- Gautam Kumar Singh: technology and integrations. Co-built Farm21.
 
 ## Contact
 
 - Email: johan@tiotai.com
-- Pitch deck: request it by email
+- Location: Abu Dhabi, UAE
 - Website: https://tiotai.com
