@@ -1,57 +1,43 @@
-import { test, after } from 'node:test';
+// Exercises the code inside n8n-workflow.json, so it also fails if the workflow was not rebuilt.
+import test from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import { spawn } from 'node:child_process';
-import { once } from 'node:events';
+import { handle } from './server.js';
+import { check, decide } from './logic.js';
 
-const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'waitlist-'));
-const file = path.join(dir, 'waitlist.jsonl');
-const url = 'http://127.0.0.1:5099';
-let server;
+const token = (n) => `${String(n).padStart(8, '0')}-0000-4000-8000-000000000000`;
+const join = (n, extra) => handle({ email: `p${n}@example.com`, token: token(n), ...extra });
 
-async function start() {
-  server = spawn(process.execPath, ['server.js'], {
-    cwd: import.meta.dirname,
-    env: { ...process.env, PORT: '5099', DATA_DIR: dir },
-  });
-  await once(server.stdout, 'data');
-}
-async function stop() {
-  server.kill();
-  await once(server, 'exit');
-}
-const join = (fields, ip = '1.1.1.1') => fetch(`${url}/join`, {
-  method: 'POST', body: new URLSearchParams(fields), headers: { 'cf-connecting-ip': ip },
+test('the workflow holds the current rules', () => {
+  const file = fs.readFileSync(new URL('n8n-workflow.json', import.meta.url), 'utf8');
+  for (const rule of [check, decide]) assert.ok(file.includes(JSON.stringify(String(rule)).slice(1, -1)));
 });
-const rows = () => fs.readFileSync(file, 'utf8').trim().split('\n').map((l) => JSON.parse(l));
 
-after(() => fs.rmSync(dir, { recursive: true }));
+test('waitlist', () => {
+  assert.deepEqual(join(1).reply, { ok: true, position: 1, tier: 'early', code: '00000001' });
+  assert.equal(join(2).reply.position, 2);
+  assert.equal(join(1).reply.position, 1, 'a retry keeps the place');
 
-test('waitlist', async () => {
-  await start();
+  // someone else typing a known address learns no position and cannot edit it
+  assert.deepEqual(handle({ email: 'P1@example.com', token: token(9) }).reply, { ok: true, known: true });
+  assert.equal(handle({ email: 'p1@example.com', token: token(9), step: 'details', role: 'manager' }).status, 403);
 
-  const ok = await join({ email: ' Asha@Example.com ' });
-  assert.equal(ok.status, 200);
-  assert.equal(ok.headers.get('access-control-allow-origin'), 'https://tiotai.com');
-  assert.equal(rows()[0].email, 'asha@example.com');
+  // details and a pilot move a manager to the front
+  const partner = join(2, { step: 'details', role: 'manager', units: '120', pilot: 'yes' }).reply;
+  assert.deepEqual([partner.position, partner.tier], [1, 'design']);
+  assert.equal(join(3, { step: 'details' }).status, 403, 'details need a signup first');
+  join(3);
+  assert.equal(join(3, { step: 'details', role: 'manager', units: '49', pilot: 'yes' }).reply.tier, 'priority');
 
-  assert.equal((await join({ email: 'asha@example.com' })).status, 200);
-  assert.equal((await join({ email: 'bot@example.com', website: 'x' })).status, 200);
-  assert.equal((await join({ email: 'not-an-email' })).status, 400);
-  assert.equal((await join({})).status, 400);
-  assert.equal((await join({ email: 'a@b.co', pad: 'x'.repeat(5000) })).status, 413);
-  assert.equal(rows().length, 1);
-  assert.equal((await fetch(`${url}/waitlist.jsonl`)).status, 404);
+  // a referral lifts both people
+  join(4); join(5);
+  assert.equal(join(5).reply.position, 5);
+  assert.equal(join(6, { ref: '00000005' }).reply.tier, 'priority');
+  assert.equal(join(5).reply.position, 4, 'one referral passes the other email-only signups');
+  assert.equal(join(7, { ref: 'nobody' }).reply.tier, 'early');
 
-  // the list and its duplicate check survive a restart
-  await stop();
-  await start();
-  await join({ email: 'asha@example.com' });
-  assert.equal(rows().length, 1);
-
-  for (let i = 0; i < 10; i++) await join({ email: 'bad' }, '2.2.2.2');
-  assert.equal((await join({ email: 'late@example.com' }, '2.2.2.2')).status, 429);
-  await stop();
+  assert.equal(handle({ email: 'nope', token: token(8) }).status, 400);
+  assert.equal(handle({ email: 'a@b.co' }).status, 400);
+  assert.deepEqual(handle({ email: 'bot@b.co', website: 'x' }).reply, { ok: true });
+  assert.equal(check({ email: 'a@b.co', token: token(1), step: 'details', units: '-5', role: 'x' }).details.units, 0);
 });
