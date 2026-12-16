@@ -35,6 +35,7 @@ Tiotai is built on the Model Context Protocol (MCP), so other AI agents and tool
 - Access: gates and locks across the community.
 - Energy and cooling: find waste and set schedules.
 - Maintenance: alerts before something breaks.
+- Homes: each owner gets a dashboard for their own house (lights, cooling, door), and the manager still sees the whole community.
 
 ## Safety
 
