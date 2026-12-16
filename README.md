@@ -1,83 +1,57 @@
-# Tiotai — site with Dither (Vite + React, real build)
+# Tiotai site
 
-This is the same site, but the Dither background is now a proper build-time
-React component instead of the CDN/Babel-in-browser version. No importmap,
-no esm.sh, no runtime JSX transform — `Dither.jsx` is **exactly** the
-component as shipped, compiled by Vite's React plugin like any normal app.
-
-## Structure
+The Tiotai homepage (Vite, plain HTML/CSS and one script) and the small service behind its waitlist.
 
 ```
-index.html              the site (unchanged markup/CSS, plain HTML)
-src/
-  Dither.jsx             the component, untouched
-  Dither.css             the component's own CSS, untouched
-  dither-mount.jsx       mounts <Dither /> into #dither-root in the hero
-  CurvedLoop.jsx         the component, untouched
-  CurvedLoop.css         the component's own CSS, untouched
-  curved-loop-mount.jsx  mounts <CurvedLoop /> into #curved-loop-root
-package.json
-vite.config.js
+index.html          the homepage
+src/site.css        its styles
+src/site.js         photos redrawn as squares, the tank scene, agent mode, the waitlist form
+public/llms.txt     plain text for AI agents, also shown by the Agent switch (/?mode=agent)
+public/aqua/        the AQUA dashboard
+waitlist/           the n8n workflow behind the form, and a standalone version for local use
 ```
 
-Everything outside the React mount points (`#dither-root`, `#curved-loop-root`)
-is still plain HTML/CSS — there was no reason to rewrite the whole page as
-JSX just to get a real bundler under two components. They're mounted the
-same way you'd mount any React "island" into a non-React page.
+`old/homepage/` is the homepage this one replaced. `old/index.html` and `testing/` are earlier drafts. None of them are published.
 
-CurvedLoop sits in a new `#marquee-divider` section between **Solution**
-and **Verticals** as a brand-line breather between two dense sections.
-Its default CSS makes the jacket `100vh` tall (made for full-screen use);
-`index.html` overrides that with `#curved-loop-root`-scoped rules instead
-of editing `CurvedLoop.css` directly, so the component file stays exactly
-as shipped if you ever copy it into another project.
-
-## Setup
+## Run it
 
 ```bash
 npm install
-npm run dev       # local dev server with HMR
-npm run build     # production build → dist/
-npm run preview   # preview the production build
+npm run dev        # http://localhost:5173
 ```
 
-## Adjusting the effect
-
-Open `src/dither-mount.jsx` and tweak the props passed to `<Dither />`
-(`waveColor`, `colorNum`, `pixelSize`, `waveSpeed`, etc.) — see the props
-table in the component for what each does. `waveColor` is currently set to
-the site's coral accent, normalized to 0–1 RGB.
-
-## Deploying to GitHub Pages
-
-This is already set up for it — `vite.config.js` uses a relative `base`
-so the build works whether you're on a project page
-(`username.github.io/repo-name/`) or a root page (`username.github.io/`).
-
-**Option A — automatic, via GitHub Actions (included)**
-
-1. Push this repo to GitHub.
-2. In the repo: **Settings → Pages → Source → GitHub Actions**.
-3. Push to `main` (or run the workflow manually from the Actions tab).
-   `.github/workflows/deploy.yml` builds the app and deploys `dist/`
-   automatically. Your site will be live at the URL GitHub shows in
-   Settings → Pages.
-
-**Option B — manual, one-off**
+To try the form locally, run the waitlist beside it:
 
 ```bash
-npm install
-npm run build
-npx gh-pages -d dist
+cd waitlist && PORT=5055 ALLOW_ORIGIN=http://localhost:5173 npm start
 ```
 
-(`gh-pages` pushes the `dist/` folder to a `gh-pages` branch; you'd then
-point Pages at that branch in Settings instead of "GitHub Actions".)
+Pushing to `main` builds the site and publishes it to GitHub Pages.
 
-## If you want the whole page in React too
+## Go back to the old homepage
 
-Right now only the Dither layer is React; the rest of the page is static
-HTML/CSS for simplicity. If you later rebuild the page as a full React app
-(e.g. componentizing the hero, cards, etc.), `Dither.jsx` doesn't need any
-changes — it's a self-contained component that just needs a div to mount
-into (or can be rendered directly in JSX like any other component).
+```bash
+cp -R old/homepage/. . && npm ci && npm run build
+```
+
+Then commit and push to `main`.
+
+## Waitlist
+
+Signups go to n8n on the home server, through the workflow in `waitlist/n8n-workflow.json`:
+
+1. In n8n, create a workflow, choose "Import from file" and pick that file. Then publish it.
+2. It makes a data table called "Tiotai waitlist" on the first signup and saves each email once.
+3. Set `VITE_WAITLIST_URL` in `.env.production` to `https://<your-n8n-address>/webhook/tiotai` and publish the site.
+
+n8n needs a public HTTPS address. The workflow only lets browsers on `https://tiotai.com` read its answers.
+To remove someone, delete their row from the table.
+
+`waitlist/server.js` is a standalone version of the same thing, not in use. Run it locally to try the form.
+
+## Photographs
+
+Both are stand-ins from Unsplash, to replace with Tiotai's own:
+
+- `public/img/hero.webp`: [Chris Grant](https://unsplash.com/photos/8BE6pb8x2Vg)
+- `public/img/aqua.webp`: [Nathália Arantes](https://unsplash.com/photos/c95U5AbZ79g)
