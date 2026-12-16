@@ -17,7 +17,7 @@
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Sans&family=Hedvig+Letters+Serif:opsz@12..24&family=JetBrains+Mono&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Literata:opsz,wght@7..72,500&family=Schibsted+Grotesk:wght@450;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/src/site.css">
 <script type="application/ld+json">
 {
@@ -142,7 +142,7 @@
   </div>
 </section>
 
-<section class="scene" id="demo" style="--length: 160" data-still="1540">
+<section class="scene" id="demo" style="--length: 220" data-still="1540">
   <div class="stage">
     <div class="words">
       <h2>Ask it anything.</h2>
@@ -161,6 +161,27 @@
       </div>
       <p class="note">Scripted demo, example data</p>
     </div>
+  </div>
+</section>
+
+<section class="scene" id="home" style="--length: 200" data-still="1800">
+  <div class="stage">
+    <div class="words">
+      <h2>Every home gets its own controls.</h2>
+      <p>Owners run only their own house. You still see them all.</p>
+      <div class="house">
+        <div class="picks" role="group" aria-label="Choose a home"><button type="button" data-home>Villa 12</button><button type="button" data-home>Villa 37</button><button type="button" data-home>Villa 88</button></div>
+        <ul>
+          <li><span id="s-down">Downstairs lights</span><button class="switch" type="button" role="switch" data-switch="down" aria-labelledby="s-down" aria-checked="true"></button></li>
+          <li><span id="s-up">Upstairs lights</span><button class="switch" type="button" role="switch" data-switch="up" aria-labelledby="s-up" aria-checked="false"></button></li>
+          <li><span id="s-door">Front door <em id="door-state">Locked</em></span><button class="switch" type="button" role="switch" data-switch="locked" aria-label="Front door lock" aria-checked="true"></button></li>
+          <li><span>Cooling</span><span class="steps"><button type="button" data-cool="-1" aria-label="Cooler">−</button><output id="cooling">23°</output><button type="button" data-cool="1" aria-label="Warmer">+</button></span></li>
+        </ul>
+        <button class="btn" type="button" id="leave">Leaving home</button>
+      </div>
+      <p class="note">Try it. Example homes</p>
+    </div>
+    <p class="tag" id="tag-home"><b>Villa 12</b><span></span></p>
   </div>
 </section>
 

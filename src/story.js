@@ -1,6 +1,6 @@
 import { gsap } from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
-import { demo, places, start, story } from './scene.js';
+import { demo, frontOf, homes, places, start, story } from './scene.js';
 
 gsap.registerPlugin(ScrollTrigger);
 const $ = (selector) => document.querySelector(selector);
@@ -9,7 +9,7 @@ const still = matchMedia('(prefers-reduced-motion: reduce)').matches;
 
 /* ---------- the 3D community; without WebGL the page still reads, on a plain sky ---------- */
 let draw = () => {};
-const tags = [['#tag-leak', 'leak', 6.5], ['#tag-energy', 'energy', 21]].map(([id, place, height]) => ({ el: $(id), at: places[place], height }));
+const tags = [['#tag-leak', places.leak, 6.5], ['#tag-energy', places.energy, 21], ['#tag-home', homes[0].at, 4.6]].map(([id, at, height]) => ({ el: $(id), at, height }));
 try {
   draw = start($('#world'), {
     still,
@@ -43,8 +43,10 @@ tl.to(story, { energy: 1, duration: 55, ease: 'power2.out' }, 905).to(story, { e
 fly(1050, 1115, { px: 2, py: 4.4, pz: 22, tx: 0, ty: 4, tz: -8, side: 0, up: 0.2 });
 fly(1230, 1295, { px: -5, py: 2.7, pz: 95, tx: 0, ty: 3.4, tz: 70, side: 0.2, up: 0.2 });
 fly(1450, 1520, { px: -46, py: 34, pz: 82, tx: 0, ty: 1, tz: 0, side: 0.2, up: 0.2 });
+fly(1620, 1690, { ...frontOf(homes[0].at), side: 0.2, up: 0.31 });
+tl.to(story, { night: 0.7, home: 1, duration: 60 }, 1625);
 tl.fromTo('.shade', { '--in': 0 }, { '--in': 1, duration: 70 }, 100);
-tl.set({}, {}, 1540);
+tl.set({}, {}, 1800);
 
 // the six vendor apps drift in, then each folds into its own tile on the dashboard
 const centre = (el) => {
@@ -69,7 +71,8 @@ tl.fromTo('.dash', { autoAlpha: 0, y: 40 }, { autoAlpha: 1, y: 0, duration: 35, 
 const leakTag = $('#tag-leak');
 $$('#log-leak li').forEach((line, i) => tl.fromTo(line, { opacity: 0.28 }, { opacity: 1, duration: 10 }, [625, 665, 755, 790][i]));
 tl.fromTo('#tag-leak', { opacity: 0 }, { opacity: 1, duration: 12 }, 640)
-  .fromTo('#tag-energy', { opacity: 0 }, { opacity: 1, duration: 12 }, 950);
+  .fromTo('#tag-energy', { opacity: 0 }, { opacity: 1, duration: 12 }, 950)
+  .fromTo('#tag-home', { opacity: 0 }, { opacity: 1, duration: 12 }, 1685);
 function labelLeak() {
   const fixed = tl.time() > 775;
   leakTag.classList.toggle('is-alert', !fixed);
@@ -138,12 +141,13 @@ const answers = {
   no: ['Okay. I have not changed anything.', '16:41 you denied: lock 4 doors', { ...CLUB }],
 };
 const prompts = $$('[data-ask]');
+const takeCamera = () => { if (!demo.on) Object.assign(demo, { px: story.px, py: story.py, pz: story.pz, tx: story.tx, ty: story.ty, tz: story.tz, on: 1 }); }; // start from where the camera is
 function answer(key) {
   const [reply, log, view] = answers[key];
   $('#reply').textContent = reply;
   $('#log').textContent = log;
   $('#approve').hidden = key !== 'doors';
-  if (!demo.on) Object.assign(demo, { px: story.px, py: story.py, pz: story.pz, tx: story.tx, ty: story.ty, tz: story.tz, on: 1 }); // start from where the camera is
+  takeCamera();
   change(demo, { ...QUIET, ...view });
 }
 prompts.forEach((b) => b.addEventListener('click', () => {
@@ -155,3 +159,36 @@ $$('[data-say]').forEach((b) => b.addEventListener('click', () => {
   $('[data-ask="doors"]').focus(); // the button that had focus is gone
 }));
 ScrollTrigger.create({ trigger: '#demo', start: 'top 60%', end: 'bottom 40%', onToggle: ({ isActive }) => !isActive && demo.on && change(demo, QUIET) });
+
+/* ---------- each owner's own controls ---------- */
+const cooling = [23, 22, 24];
+const picks = $$('[data-home]');
+let mine = 0;
+function showHome() {
+  const home = homes[mine];
+  const lit = home.lit ??= { down: home.down, up: home.up, locked: home.locked };
+  const away = !lit.down && !lit.up && lit.locked && cooling[mine] === 27;
+  picks.forEach((b, i) => b.setAttribute('aria-pressed', i === mine));
+  $$('[data-switch]').forEach((b) => b.setAttribute('aria-checked', Boolean(lit[b.dataset.switch])));
+  $('#door-state').textContent = lit.locked ? 'Locked' : 'Unlocked';
+  $('#cooling').textContent = `${cooling[mine]}°`;
+  $('#leave').textContent = away ? 'I’m home' : 'Leaving home';
+  $('#tag-home b').textContent = picks[mine].textContent;
+  $('#tag-home span').textContent = away ? 'Away, all off and locked' : `${lit.down || lit.up ? 'Lights on' : 'Lights off'}, ${lit.locked ? 'locked' : 'unlocked'}`;
+  $('#tag-home').classList.toggle('is-safe', Boolean(lit.locked));
+  tags[2].at = home.at;
+  change(home, { ...lit, duration: 0.5 });
+  return away;
+}
+picks.forEach((b, i) => b.addEventListener('click', () => {
+  mine = i; showHome(); takeCamera(); change(demo, { ...QUIET, on: 1, ...frontOf(homes[i].at) });
+}));
+$$('[data-switch]').forEach((b) => b.addEventListener('click', () => { homes[mine].lit[b.dataset.switch] ^= 1; showHome(); }));
+$$('[data-cool]').forEach((b) => b.addEventListener('click', () => { cooling[mine] = gsap.utils.clamp(18, 28, cooling[mine] + Number(b.dataset.cool)); showHome(); }));
+$('#leave').addEventListener('click', () => {
+  const back = showHome(); // true when nobody is home yet
+  Object.assign(homes[mine].lit, { down: +back, up: 0, locked: 1 }); cooling[mine] = back ? 23 : 27; showHome();
+});
+showHome();
+// scrolling away hands the camera back to the story, at the first home
+ScrollTrigger.create({ trigger: '#home', start: 'top 60%', end: 'bottom 40%', onToggle: ({ isActive }) => { if (!isActive && demo.on) { change(demo, QUIET); mine = 0; showHome(); } } });
