@@ -1,0 +1,50 @@
+# Tiotai
+
+> Tiotai (Team IoT + AI) connects the devices of a villa community (locks, gates, pumps, pools, water sensors) into one system that people and AI agents can read and act on. It is an early-stage company incubated under CWRDM HYDRONIS.
+
+## Status
+
+- Tiotai AQUA, for water systems, is in development.
+- Pool, Gate, Green, Civic and Campus are concepts being tested with villa-community operators. They are not finished products.
+- A waitlist is open at https://tiotai.com/#waitlist
+
+## The problem
+
+Sensors, pumps, valves, locks and HVAC systems each come with their own app, support contract and data format. They are not built to be discovered or operated by AI agents.
+
+## How it works
+
+- Connect: reads devices already on site over Zigbee, Matter, BLE, Wi-Fi, cellular and LPWAN into one data layer.
+- Build: designs, sources and commissions hardware and firmware for sites with nothing installed, drawing on Farm21 (https://farm21.in).
+- AI engine: is designed to flag equipment before it fails, detect leaks and unusual access, and use weather data for irrigation and HVAC.
+- Agent access: every device is exposed through the Model Context Protocol (MCP). An agent can find devices, read their state and history, and trigger actions within limits the operator sets.
+
+Example tools: query_sensor, fetch_history, set_thermostat, run_diagnostics, pause_pump. These show the intended design. There is no public MCP endpoint yet.
+
+## Example: a tank runs low
+
+1. Tank 2 feeds the pool and the gardens, and its level falls.
+2. The sensor reports a reading below the 20% line set by the operator.
+3. The agent calls pause_pump on pump 2 before it runs dry.
+4. The facilities team gets the reading and the action taken, and opens the supply.
+
+This is an example of the intended behaviour, not live data.
+
+## Modules
+
+- Tiotai AQUA (in development): water supply, quality and leaks. Dashboard: https://tiotai.com/aqua/
+- Pool (concept): underwater motion sensing and AI vision that alert staff and parents when a swimmer is in trouble.
+- Gate (concept): one app for locks, gates and visitor codes that expire.
+- Green (concept): irrigation that follows soil moisture, skips rainy days and protects pumps.
+- Civic (concept): bin levels, air quality and water flow for municipal sites.
+- Campus (concept): office cooling and access cards that respond to occupancy.
+
+## Pricing
+
+A one-time setup fee, then a monthly fee per device. Price levels are still being tested and are not published.
+
+## Contact
+
+- Email: johan@tiotai.com
+- Pitch deck: request it by email
+- Website: https://tiotai.com

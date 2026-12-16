@@ -1,0 +1,226 @@
+{
+  "name": "Tiotai waitlist",
+  "nodes": [
+    {
+      "id": "a1c0f1d2-0001-4000-8000-000000000001",
+      "name": "Form received",
+      "type": "n8n-nodes-base.webhook",
+      "typeVersion": 2,
+      "position": [
+        0,
+        0
+      ],
+      "parameters": {
+        "httpMethod": "POST",
+        "path": "tiotai/join",
+        "responseMode": "responseNode",
+        "options": {
+          "allowedOrigins": "https://tiotai.com"
+        }
+      },
+      "webhookId": "7d0b6a52-53a5-4c1e-9d0e-2f6f0c1b8e11"
+    },
+    {
+      "id": "a1c0f1d2-0002-4000-8000-000000000002",
+      "name": "Real email?",
+      "type": "n8n-nodes-base.if",
+      "typeVersion": 2.2,
+      "position": [
+        220,
+        0
+      ],
+      "parameters": {
+        "conditions": {
+          "options": {
+            "caseSensitive": true,
+            "leftValue": "",
+            "typeValidation": "strict",
+            "version": 2
+          },
+          "combinator": "and",
+          "conditions": [
+            {
+              "id": "valid",
+              "leftValue": "={{ !$json.body.website && String($json.body.email ?? '').trim().length <= 254 && /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/.test(String($json.body.email ?? '').trim()) }}",
+              "rightValue": "",
+              "operator": {
+                "type": "boolean",
+                "operation": "true",
+                "singleValue": true
+              }
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a1c0f1d2-0003-4000-8000-000000000003",
+      "name": "Make sure the table exists",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        -100
+      ],
+      "parameters": {
+        "resource": "table",
+        "operation": "create",
+        "tableName": "Tiotai waitlist",
+        "columns": {
+          "column": [
+            {
+              "name": "email",
+              "type": "string"
+            }
+          ]
+        },
+        "options": {
+          "createIfNotExists": true
+        }
+      }
+    },
+    {
+      "id": "a1c0f1d2-0004-4000-8000-000000000004",
+      "name": "Save email once",
+      "type": "n8n-nodes-base.dataTable",
+      "typeVersion": 1.1,
+      "position": [
+        660,
+        -100
+      ],
+      "parameters": {
+        "resource": "row",
+        "operation": "upsert",
+        "dataTableId": {
+          "__rl": true,
+          "mode": "id",
+          "value": "={{ $json.id }}"
+        },
+        "matchType": "allConditions",
+        "filters": {
+          "conditions": [
+            {
+              "keyName": "email",
+              "condition": "eq",
+              "keyValue": "={{ String($('Form received').first().json.body.email ?? '').trim().toLowerCase() }}"
+            }
+          ]
+        },
+        "columns": {
+          "mappingMode": "defineBelow",
+          "value": {
+            "email": "={{ String($('Form received').first().json.body.email ?? '').trim().toLowerCase() }}"
+          },
+          "matchingColumns": [],
+          "schema": [
+            {
+              "id": "email",
+              "displayName": "email",
+              "required": false,
+              "defaultMatch": false,
+              "display": true,
+              "type": "string",
+              "readOnly": false,
+              "removed": false
+            }
+          ]
+        },
+        "options": {}
+      }
+    },
+    {
+      "id": "a1c0f1d2-0005-4000-8000-000000000005",
+      "name": "Say yes",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        880,
+        -100
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "{\"ok\":true}",
+        "options": {
+          "responseCode": 200
+        }
+      }
+    },
+    {
+      "id": "a1c0f1d2-0006-4000-8000-000000000006",
+      "name": "Not saved",
+      "type": "n8n-nodes-base.respondToWebhook",
+      "typeVersion": 1.1,
+      "position": [
+        440,
+        120
+      ],
+      "parameters": {
+        "respondWith": "json",
+        "responseBody": "={{ $json.body.website ? {\"ok\":true} : {\"error\":\"invalid_email\"} }}",
+        "options": {
+          "responseCode": "={{ $json.body.website ? 200 : 400 }}"
+        }
+      },
+      "notes": "The form hides a 'website' field. Only bots fill it, so they get a normal answer but are not saved."
+    }
+  ],
+  "connections": {
+    "Form received": {
+      "main": [
+        [
+          {
+            "node": "Real email?",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Real email?": {
+      "main": [
+        [
+          {
+            "node": "Make sure the table exists",
+            "type": "main",
+            "index": 0
+          }
+        ],
+        [
+          {
+            "node": "Not saved",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Make sure the table exists": {
+      "main": [
+        [
+          {
+            "node": "Save email once",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    },
+    "Save email once": {
+      "main": [
+        [
+          {
+            "node": "Say yes",
+            "type": "main",
+            "index": 0
+          }
+        ]
+      ]
+    }
+  },
+  "active": false,
+  "settings": {
+    "executionOrder": "v1",
+    "saveDataSuccessExecution": "none"
+  }
+}

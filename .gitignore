@@ -1,0 +1,20 @@
+# installed or built
+node_modules/
+dist/
+
+# local settings and secrets (.env.production and .env.development hold public addresses only)
+.env
+.env.local
+.env.*.local
+
+# signups
+waitlist/data/
+
+# local tools
+.claude/
+.impeccable/
+skills-lock.json
+
+# system
+.DS_Store
+*.log
