@@ -3,208 +3,266 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Tiotai: one system for every device in a villa community</title>
-<meta name="description" content="Tiotai joins the locks, gates, pumps, pools and water sensors of a villa community into one system that AI agents can read and act on. Join the waitlist.">
-<meta name="theme-color" content="#08131A">
-<meta property="og:title" content="Tiotai: one system for every device in a villa community">
-<meta property="og:description" content="Locks, gates, pumps, pools and water sensors in one system that AI agents can read and act on.">
+<title>Tiotai: one dashboard and one AI agent for every smart device</title>
+<meta name="description" content="Tiotai connects the smart devices across your properties, whatever the brand, and gives you one dashboard and an AI agent that can see and act on all of them.">
+<meta name="theme-color" content="#0b1220">
+<meta property="og:title" content="Every smart device you own. One dashboard. One agent.">
+<meta property="og:description" content="For property managers. Tiotai connects the devices you already have, whatever the brand.">
 <meta property="og:type" content="website">
 <meta property="og:url" content="https://tiotai.com/">
-<meta property="og:image" content="https://tiotai.com/img/hero.webp">
+<meta property="og:image" content="https://tiotai.com/img/share.png">
 <link rel="canonical" href="https://tiotai.com/">
 <meta name="color-scheme" content="dark">
 <link rel="alternate" type="text/plain" href="./llms.txt" title="Plain text for AI agents">
 <link rel="icon" type="image/svg+xml" href="/favicon.svg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Host+Grotesk:wght@400..600&family=Geist+Mono:wght@400&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Hedvig+Letters+Sans&family=Hedvig+Letters+Serif:opsz@12..24&family=JetBrains+Mono&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="/src/site.css">
 <script type="application/ld+json">
 {
   "@context": "https://schema.org",
   "@type": "Organization",
   "name": "Tiotai",
-  "alternateName": "Team IoT + AI",
   "url": "https://tiotai.com",
-  "description": "Tiotai builds AI-native IoT infrastructure that makes physical devices — sensors, pumps, valves, and controllers — natively discoverable and actionable by AI agents through the Model Context Protocol (MCP).",
-  "foundingDate": "2026",
+  "logo": "https://tiotai.com/tiotai.png",
+  "description": "Tiotai is software that connects the smart devices across a property manager's sites, whatever the brand, into one dashboard with an AI agent that can see and act on all of them. In development.",
   "email": "johan@tiotai.com",
-  "knowsAbout": [
-    "Internet of Things",
-    "AI Agent Infrastructure",
-    "Model Context Protocol",
-    "Smart Water Systems",
-    "PropTech",
-    "Edge Computing",
-    "Sensor Networks"
-  ],
-  "memberOf": {
-    "@type": "Organization",
-    "name": "CWRDM HYDRONIS",
-    "description": "Incubation program under CWRDM"
-  },
-  "makesOffer": [
-    {
-      "@type": "Offer",
-      "name": "Tiotai AQUA",
-      "description": "AI-native infrastructure for intelligent water systems. Currently under incubation and development under CWRDM HYDRONIS.",
-      "availability": "https://schema.org/InStoreOnly",
-      "itemOffered": {
-        "@type": "Product",
-        "name": "Tiotai AQUA",
-        "description": "Extends Tiotai's AI-native infrastructure vision into intelligent water systems monitoring and management."
-      }
-    }
-  ]
+  "address": { "@type": "PostalAddress", "addressLocality": "Abu Dhabi", "addressCountry": "AE" },
+  "founder": [{ "@type": "Person", "name": "Johan Sebastian" }, { "@type": "Person", "name": "Gautam Kumar Singh" }]
 }
 </script>
 </head>
 <body>
 <a class="skip" href="#main">Skip to content</a>
+<canvas id="world" aria-hidden="true"></canvas>
 
-<header class="nav wrap">
+<header class="nav" id="top">
   <a class="nav-logo" href="#top"><img src="/img/logo.png" width="330" height="77" alt="Tiotai"></a>
   <nav aria-label="Main">
-    <a href="#console">Agents</a>
-    <a href="#aqua">AQUA</a>
-    <a href="#modules">Modules</a>
-    <a href="#questions">Questions</a>
+    <a href="#problem">How it works</a>
+    <a href="#demo">Demo</a>
+    <a href="#safety">Safety</a>
+    <a href="#team">Team</a>
   </nav>
   <div class="mode" role="group" aria-label="Reading mode">
     <a href="./" aria-current="true" data-mode="human">Human</a>
     <a href="./llms.txt" data-mode="agent">Agent</a>
   </div>
-  <a class="btn btn-small" href="#waitlist">Join the waitlist</a>
+  <a class="btn nav-join" href="#waitlist">Join the waitlist</a>
 </header>
 
 <main id="main">
+<div class="story">
+<div class="shade" aria-hidden="true"></div>
 
-<section class="hero" id="top">
-  <div class="wrap hero-text">
-    <h1>Every device in your villa community, in one system.</h1>
-    <p>Tiotai connects locks, gates, pumps, pools and water sensors, so your team and your AI agents can read and act on all of them.</p>
-    <a class="btn" href="#waitlist">Join the waitlist</a>
-  </div>
-  <div class="squares hero-squares" data-cell="6" data-wave>
-    <img src="/img/hero.webp" width="2000" height="1125" fetchpriority="high" alt="A row of villas with private pools along a shoreline, seen from above and drawn in small squares">
+<section class="scene" style="--length: 170" data-still="0">
+  <div class="stage opening">
+    <h1>Every smart device you own. One dashboard. One agent.</h1>
+    <div class="lead">
+      <p>Tiotai connects the IoT devices across your properties, whatever the brand, and gives you an AI agent that can see and act on all of them.</p>
+      <p class="actions"><a class="btn" href="#waitlist">Join the waitlist</a><a class="btn btn-dark" href="#demo">Try the demo</a></p>
+      <p class="note">In development. Priority access for property managers.</p>
+    </div>
   </div>
 </section>
 
-<section class="tank" id="incident" aria-labelledby="incident-title">
-  <div class="tank-screen wrap">
-    <div class="tank-story">
-      <h2 id="incident-title">Tank 2 is running low.</h2>
-      <ol class="steps">
-        <li><h3>The level falls</h3><p>Tank 2 feeds the pool and the gardens, and demand is high this morning.</p></li>
-        <li><h3>The sensor reports it</h3><p>At 07:41 the reading drops below the 20% line you set.</p></li>
-        <li><h3>The agent pauses the pump</h3><p>It calls <code>pause_pump</code> on pump 2 before the pump runs dry.</p></li>
-        <li><h3>Your team is told</h3><p>Facilities gets the reading and the action taken. They open the supply, and the level climbs.</p></li>
+<section class="scene" id="problem" style="--length: 420" data-still="585">
+  <div class="stage">
+    <div class="words" id="before">
+      <h2>Six apps. Five vendors. One manager.</h2>
+      <p>Alerts are scattered, so failures get missed. Every vendor has its own contract, login and support line. Nothing talks to anything else.</p>
+    </div>
+    <div class="words" id="after">
+      <h2>One place for all of it.</h2>
+      <p>Tiotai plugs into the devices already on your properties. No new hardware. Every device, alert and meter lands in one live dashboard.</p>
+    </div>
+    <div class="apps" aria-hidden="true">
+      <div class="app app-locks" data-app="locks"><i>12</i><h3>My Locks</h3><p>Villa 12 <em>Low battery</em></p><p>Villa 48 <em>Offline</em></p><p>Gate B <em>Offline</em></p></div>
+      <div class="app app-water" data-app="water"><i>3</i><h3>LEAK SENSOR PRO</h3><strong>ALARM</strong><p>Sensor 0x3F71<br>Sign in to see location</p></div>
+      <div class="app app-pools" data-app="pools"><i>1</i><h3>Pool buddy</h3><svg viewBox="0 0 100 58"><path d="M10 52a40 40 0 0 1 80 0"/><path d="M10 52a40 40 0 0 1 56-37"/></svg><strong>pH 7.4</strong></div>
+      <div class="app app-energy" data-app="energy"><i>7</i><h3>Meter portal</h3><svg viewBox="0 0 100 40" preserveAspectRatio="none"><rect x="0.0" y="26" width="5.2" height="14"/><rect x="8.3" y="28" width="5.2" height="12"/><rect x="16.7" y="29" width="5.2" height="11"/><rect x="25.0" y="27" width="5.2" height="13"/><rect x="33.3" y="21" width="5.2" height="19"/><rect x="41.7" y="13" width="5.2" height="27"/><rect x="50.0" y="16" width="5.2" height="24"/><rect x="58.3" y="19" width="5.2" height="21"/><rect x="66.7" y="15" width="5.2" height="25"/><rect x="75.0" y="7" width="5.2" height="33"/><rect x="83.3" y="2" width="5.2" height="38"/><rect x="91.7" y="10" width="5.2" height="30"/></svg><p>Report ready. Download PDF</p></div>
+      <div class="app app-gates" data-app="gates"><i>2</i><h3>GateView</h3><p>Visitor waiting 04:12</p><b>Open</b><b>Ignore</b></div>
+      <div class="app app-cooling" data-app="cooling"><i>5</i><h3>Comfort+</h3><strong>24°</strong><p>Update required to continue</p></div>
+    </div>
+    <div class="dash" role="img" aria-label="Example dashboard: 412 locks secure, one water alert, pools in range, energy 8% below last week, 6 gates closed, cooling on schedule.">
+      <p class="dash-top"><b>Community A</b><span>Example data</span></p>
+      <ul><li data-tile="locks"><b>Locks</b><strong>412</strong><span>All secure</span></li><li data-tile="water" class=warn><b>Water</b><strong>1</strong><span>Needs a look</span></li><li data-tile="pools"><b>Pools</b><strong>7.4</strong><span>pH, in range</span></li><li data-tile="energy"><b>Energy</b><svg viewBox="0 0 100 40" preserveAspectRatio="none" aria-hidden="true"><rect x="0.0" y="26" width="5.2" height="14"/><rect x="8.3" y="28" width="5.2" height="12"/><rect x="16.7" y="29" width="5.2" height="11"/><rect x="25.0" y="27" width="5.2" height="13"/><rect x="33.3" y="21" width="5.2" height="19"/><rect x="41.7" y="13" width="5.2" height="27"/><rect x="50.0" y="16" width="5.2" height="24"/><rect x="58.3" y="19" width="5.2" height="21"/><rect x="66.7" y="15" width="5.2" height="25"/><rect x="75.0" y="7" width="5.2" height="33"/><rect x="83.3" y="2" width="5.2" height="38"/><rect x="91.7" y="10" width="5.2" height="30"/></svg><strong>−8%</strong><span>Against last week</span></li><li data-tile="gates"><b>Gates</b><strong>6</strong><span>All closed</span></li><li data-tile="cooling"><b>Cooling</b><strong>24°</strong><span>Average, on schedule</span></li></ul>
+      <p class="dash-ask"><span>Agent</span>One thing needs a look: water use in Villa 37.</p>
+    </div>
+  </div>
+</section>
+
+<section class="scene" style="--length: 300" data-still="830">
+  <div class="stage">
+    <div class="words">
+      <h2>A leak at 14:01. Closed by 14:02.</h2>
+      <p>The agent watches every sensor, so you hear about a leak when it starts, with the valve already shut if you allow it.</p>
+      <ol class="log" id="log-leak">
+        <li><time>13:58</time>Water use rises in Villa 37</li>
+        <li><time>14:01</time>Kitchen sensor is wet, nobody is home</li>
+        <li><time>14:02</time>Agent closes the valve</li>
+        <li><time>14:02</time>You and maintenance get a message</li>
       </ol>
-      <p class="note">An example of the intended behaviour, not live data.</p>
+      <p class="note">Example of how it will work</p>
     </div>
-    <div class="vessel">
-      <canvas aria-hidden="true"></canvas>
-      <p class="level"><span id="level">18</span>% <span class="pump">Pump 2 <span id="pump-state">paused</span></span></p>
+    <p class="tag" id="tag-leak"><b>Villa 37</b><span></span></p>
+  </div>
+</section>
+
+<section class="scene" style="--length: 190" data-still="1035">
+  <div class="stage">
+    <div class="words words-low">
+      <h2>See who is wasting power.</h2>
+      <p>Every meter side by side, so the one villa using twice its usual amount stands out. Set schedules, and the agent keeps to them.</p>
+    </div>
+    <p class="tag is-alert" id="tag-energy"><b>Villa 54</b><span>2× its usual, mostly cooling</span></p>
+  </div>
+</section>
+
+<section class="scene" style="--length: 180" data-still="1180">
+  <div class="stage">
+    <div class="words words-top">
+      <h2>Pools stay safe. Pumps stay on.</h2>
+      <p>Chemical levels, pump status and safety alerts, with a warning before something breaks.</p>
     </div>
   </div>
 </section>
 
-<section class="split wrap" id="console">
+<section class="scene" style="--length: 220" data-still="1380">
+  <div class="stage">
+    <div class="words">
+      <h2>It asks before it opens the gate.</h2>
+      <p>Anything risky waits for a person. Go on, it’s your gate.</p>
+      <div class="approval" id="gate-card">
+        <p><b>Open Gate 2 for a delivery?</b><span id="gate-state">Asked by the front desk, 18:20</span></p>
+        <p class="actions"><button class="btn" type="button" data-gate="1">Approve</button><button class="btn btn-dark" type="button" data-gate="0">Deny</button></p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="scene" id="demo" style="--length: 160" data-still="1540">
+  <div class="stage">
+    <div class="words">
+      <h2>Ask it anything.</h2>
+      <div class="console">
+        <div class="prompts" role="group" aria-label="Ask the agent">
+          <button type="button" data-ask="okay">Is everything okay?</button>
+          <button type="button" data-ask="leaks">Any leaks this week?</button>
+          <button type="button" data-ask="energy">Which villas used the most energy?</button>
+          <button type="button" data-ask="doors">Lock the clubhouse at 11pm</button>
+        </div>
+        <div class="answer" aria-live="polite">
+          <p id="reply">Pick a question and watch the community answer.</p>
+          <p class="actions" id="approve" hidden><button class="btn" type="button" data-say="yes">Approve</button><button class="btn btn-dark" type="button" data-say="no">Deny</button></p>
+          <p class="audit"><code id="log"></code></p>
+        </div>
+      </div>
+      <p class="note">Scripted demo, example data</p>
+    </div>
+  </div>
+</section>
+
+</div>
+
+<section class="band rose" id="safety">
   <div>
-    <h2>Ask in plain words.</h2>
-    <p>Each vendor ships its own app today. With Tiotai, an agent finds the right sensor, checks its history and changes the setting.</p>
-    <p>It uses the Model Context Protocol (MCP), a standard way for AI models to use tools. Every device becomes a tool an agent can call, within the limits you set.</p>
+    <h2>You decide what it can do on its own.</h2>
+    <p>Set the rules for each property. Every action is written to an audit log, with who asked for it and what happened.</p>
   </div>
-  <div class="chat">
-    <p class="said"><span class="sr">Resident: </span>Is it hotter in my bedroom right now than it usually is around this time?</p>
-    <p class="tools"><span class="sr">Tools used: </span><code>query_sensor</code> <code>fetch_history</code></p>
-    <p class="answer"><span class="sr">Agent: </span>Yes. It is 25.5&nbsp;°C, which is 2.5&nbsp;°C above your 30-day average for this time. Shall I cool it down?</p>
-    <p class="said"><span class="sr">Resident: </span>Yes, drop it to my usual temperature, and check if the AC filter needs replacing soon.</p>
-    <p class="tools"><span class="sr">Tools used: </span><code>set_thermostat</code> <code>run_diagnostics</code></p>
-    <p class="answer"><span class="sr">Agent: </span>Set to 23.0&nbsp;°C. The filter is at 92%, so it is fine for now.</p>
-  </div>
+  <table>
+    <caption>Example rules for one property</caption>
+    <thead class="sr"><tr><th scope="col">Action</th><th scope="col">What the agent does</th></tr></thead>
+    <tbody>
+      <tr><th scope="row">Read a meter</th><td>Just does it</td></tr>
+      <tr><th scope="row">Change a pool pump schedule</th><td>Just does it</td></tr>
+      <tr><th scope="row">Close a valve on a leak</th><td>If allowed</td></tr>
+      <tr><th scope="row">Shut off gas to a building</th><td class="asks">Asks you</td></tr>
+      <tr><th scope="row">Unlock Gate 2</th><td class="asks">Asks you</td></tr>
+    </tbody>
+  </table>
 </section>
 
-<section class="split wrap" id="start">
-  <h2>Start with what you have, or with nothing.</h2>
-  <div class="pair">
-    <div>
-      <h3>Connect</h3>
-      <p>Keep your devices. We read Zigbee, Matter, BLE, Wi-Fi, cellular and LPWAN into one clean data layer.</p>
-    </div>
-    <div>
-      <h3>Build</h3>
-      <p>For sites with nothing installed, we design, source and commission the hardware and firmware, drawing on our own <a href="https://farm21.in">Farm21</a>.</p>
-    </div>
+<section class="band links" id="standards">
+  <h2>Any device in. Any agent out.</h2>
+  <div class="wires">
+    <ul><li>Zigbee</li><li>Matter</li><li>BLE</li><li>LoRaWAN</li><li>Wi-Fi</li><li>Cellular</li><li>Vendor clouds</li></ul>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 7.1C55 7.1 45 50 100 50"/><path d="M0 21.4C55 21.4 45 50 100 50"/><path d="M0 35.7C55 35.7 45 50 100 50"/><path d="M0 50.0C55 50.0 45 50 100 50"/><path d="M0 64.3C55 64.3 45 50 100 50"/><path d="M0 78.6C55 78.6 45 50 100 50"/><path d="M0 92.9C55 92.9 45 50 100 50"/></svg>
+    <p class="core"><img src="/img/logo.png" width="330" height="77" alt="Tiotai"><span>One data model, over MCP</span></p>
+    <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M0 50C55 50 45 16.7 100 16.7"/><path d="M0 50C55 50 45 50 100 50"/><path d="M0 50C55 50 45 83.3 100 83.3"/></svg>
+    <ul class="out"><li>The Tiotai dashboard</li><li>The Tiotai agent</li><li>AI tools your team already uses</li></ul>
   </div>
+  <p>If a device has an API or a radio, it can be connected. And because Tiotai is MCP-native from day one, other AI agents can plug into the same data.</p>
 </section>
 
-<section class="aqua" id="aqua">
-  <div class="squares aqua-squares" data-cell="9" data-blue>
-    <img src="/img/aqua.webp" width="2000" height="1333" loading="lazy" alt="">
-  </div>
-  <div class="split wrap">
-    <h2>First project: Tiotai AQUA.</h2>
-    <div>
-      <p>The same system applied to water infrastructure: supply, quality and leaks. It is in development, incubated under CWRDM HYDRONIS.</p>
-      <p><a class="link" href="./aqua/">Open the AQUA dashboard</a></p>
-    </div>
-  </div>
-</section>
-
-<section class="split wrap" id="modules">
-  <div>
-    <h2>Five concepts in testing.</h2>
-    <p>These are ideas we are checking with villa-community operators, not finished products.</p>
-  </div>
-  <ul class="modules">
-    <li><svg viewBox="0 0 66 66" width="66" height="66" aria-hidden="true"><path class="off" d="M2.5 2.5h1v1h-1zM8.5 2.5h1v1h-1zM14.5 2.5h1v1h-1zM20.5 2.5h1v1h-1zM26.5 2.5h1v1h-1zM32.5 2.5h1v1h-1zM38.5 2.5h1v1h-1zM44.5 2.5h1v1h-1zM50.5 2.5h1v1h-1zM56.5 2.5h1v1h-1zM62.5 2.5h1v1h-1zM2.5 8.5h1v1h-1zM8.5 8.5h1v1h-1zM14.5 8.5h1v1h-1zM20.5 8.5h1v1h-1zM38.5 8.5h1v1h-1zM44.5 8.5h1v1h-1zM50.5 8.5h1v1h-1zM56.5 8.5h1v1h-1zM62.5 8.5h1v1h-1zM2.5 14.5h1v1h-1zM8.5 14.5h1v1h-1zM14.5 14.5h1v1h-1zM20.5 14.5h1v1h-1zM38.5 14.5h1v1h-1zM44.5 14.5h1v1h-1zM50.5 14.5h1v1h-1zM56.5 14.5h1v1h-1zM62.5 14.5h1v1h-1zM2.5 20.5h1v1h-1zM8.5 20.5h1v1h-1zM20.5 20.5h1v1h-1zM26.5 20.5h1v1h-1zM32.5 20.5h1v1h-1zM38.5 20.5h1v1h-1zM44.5 20.5h1v1h-1zM50.5 20.5h1v1h-1zM56.5 20.5h1v1h-1zM62.5 20.5h1v1h-1zM2.5 26.5h1v1h-1zM8.5 26.5h1v1h-1zM14.5 26.5h1v1h-1zM56.5 26.5h1v1h-1zM62.5 26.5h1v1h-1zM14.5 32.5h1v1h-1zM20.5 32.5h1v1h-1zM38.5 32.5h1v1h-1zM44.5 32.5h1v1h-1zM62.5 32.5h1v1h-1zM2.5 38.5h1v1h-1zM26.5 38.5h1v1h-1zM50.5 38.5h1v1h-1zM2.5 44.5h1v1h-1zM8.5 44.5h1v1h-1zM14.5 44.5h1v1h-1zM20.5 44.5h1v1h-1zM26.5 44.5h1v1h-1zM32.5 44.5h1v1h-1zM38.5 44.5h1v1h-1zM44.5 44.5h1v1h-1zM50.5 44.5h1v1h-1zM56.5 44.5h1v1h-1zM62.5 44.5h1v1h-1zM14.5 50.5h1v1h-1zM20.5 50.5h1v1h-1zM38.5 50.5h1v1h-1zM44.5 50.5h1v1h-1zM62.5 50.5h1v1h-1zM2.5 56.5h1v1h-1zM26.5 56.5h1v1h-1zM50.5 56.5h1v1h-1zM2.5 62.5h1v1h-1zM8.5 62.5h1v1h-1zM14.5 62.5h1v1h-1zM20.5 62.5h1v1h-1zM26.5 62.5h1v1h-1zM32.5 62.5h1v1h-1zM38.5 62.5h1v1h-1zM44.5 62.5h1v1h-1zM50.5 62.5h1v1h-1zM56.5 62.5h1v1h-1zM62.5 62.5h1v1h-1z"/><path d="M24.5 6.5h5v5h-5zM30.5 6.5h5v5h-5zM24.5 12.5h5v5h-5zM30.5 12.5h5v5h-5zM12.5 18.5h5v5h-5zM18.5 24.5h5v5h-5zM24.5 24.5h5v5h-5zM30.5 24.5h5v5h-5zM36.5 24.5h5v5h-5zM42.5 24.5h5v5h-5zM48.5 24.5h5v5h-5z"/><path class="on" d="M0.5 30.5h5v5h-5zM6.5 30.5h5v5h-5zM24.5 30.5h5v5h-5zM30.5 30.5h5v5h-5zM48.5 30.5h5v5h-5zM54.5 30.5h5v5h-5zM6.5 36.5h5v5h-5zM12.5 36.5h5v5h-5zM18.5 36.5h5v5h-5zM30.5 36.5h5v5h-5zM36.5 36.5h5v5h-5zM42.5 36.5h5v5h-5zM54.5 36.5h5v5h-5zM60.5 36.5h5v5h-5zM0.5 48.5h5v5h-5zM6.5 48.5h5v5h-5zM24.5 48.5h5v5h-5zM30.5 48.5h5v5h-5zM48.5 48.5h5v5h-5zM54.5 48.5h5v5h-5zM6.5 54.5h5v5h-5zM12.5 54.5h5v5h-5zM18.5 54.5h5v5h-5zM30.5 54.5h5v5h-5zM36.5 54.5h5v5h-5zM42.5 54.5h5v5h-5zM54.5 54.5h5v5h-5zM60.5 54.5h5v5h-5z"/></svg><h3>Pool</h3><p>Alerts staff and parents when a swimmer is in trouble.</p></li>
-    <li><svg viewBox="0 0 66 66" width="66" height="66" aria-hidden="true"><path class="off" d="M14.5 2.5h1v1h-1zM20.5 2.5h1v1h-1zM26.5 2.5h1v1h-1zM32.5 2.5h1v1h-1zM38.5 2.5h1v1h-1zM44.5 2.5h1v1h-1zM50.5 2.5h1v1h-1zM14.5 8.5h1v1h-1zM20.5 8.5h1v1h-1zM26.5 8.5h1v1h-1zM32.5 8.5h1v1h-1zM38.5 8.5h1v1h-1zM44.5 8.5h1v1h-1zM50.5 8.5h1v1h-1zM26.5 14.5h1v1h-1zM38.5 14.5h1v1h-1zM50.5 14.5h1v1h-1zM14.5 20.5h1v1h-1zM26.5 20.5h1v1h-1zM38.5 20.5h1v1h-1zM50.5 20.5h1v1h-1zM14.5 26.5h1v1h-1zM26.5 26.5h1v1h-1zM38.5 26.5h1v1h-1zM50.5 26.5h1v1h-1zM14.5 38.5h1v1h-1zM26.5 38.5h1v1h-1zM38.5 38.5h1v1h-1zM50.5 38.5h1v1h-1zM14.5 44.5h1v1h-1zM26.5 44.5h1v1h-1zM38.5 44.5h1v1h-1zM50.5 44.5h1v1h-1zM14.5 50.5h1v1h-1zM26.5 50.5h1v1h-1zM38.5 50.5h1v1h-1zM50.5 50.5h1v1h-1zM14.5 62.5h1v1h-1zM20.5 62.5h1v1h-1zM26.5 62.5h1v1h-1zM32.5 62.5h1v1h-1zM38.5 62.5h1v1h-1zM44.5 62.5h1v1h-1zM50.5 62.5h1v1h-1z"/><path d="M0.5 0.5h5v5h-5zM6.5 0.5h5v5h-5zM54.5 0.5h5v5h-5zM60.5 0.5h5v5h-5zM0.5 6.5h5v5h-5zM6.5 6.5h5v5h-5zM54.5 6.5h5v5h-5zM60.5 6.5h5v5h-5zM0.5 12.5h5v5h-5zM6.5 12.5h5v5h-5zM54.5 12.5h5v5h-5zM60.5 12.5h5v5h-5zM0.5 18.5h5v5h-5zM6.5 18.5h5v5h-5zM54.5 18.5h5v5h-5zM60.5 18.5h5v5h-5zM0.5 24.5h5v5h-5zM6.5 24.5h5v5h-5zM54.5 24.5h5v5h-5zM60.5 24.5h5v5h-5zM0.5 30.5h5v5h-5zM6.5 30.5h5v5h-5zM54.5 30.5h5v5h-5zM60.5 30.5h5v5h-5zM0.5 36.5h5v5h-5zM6.5 36.5h5v5h-5zM54.5 36.5h5v5h-5zM60.5 36.5h5v5h-5zM0.5 42.5h5v5h-5zM6.5 42.5h5v5h-5zM54.5 42.5h5v5h-5zM60.5 42.5h5v5h-5zM0.5 48.5h5v5h-5zM6.5 48.5h5v5h-5zM54.5 48.5h5v5h-5zM60.5 48.5h5v5h-5zM0.5 54.5h5v5h-5zM6.5 54.5h5v5h-5zM54.5 54.5h5v5h-5zM60.5 54.5h5v5h-5zM0.5 60.5h5v5h-5zM6.5 60.5h5v5h-5zM54.5 60.5h5v5h-5zM60.5 60.5h5v5h-5z"/><path class="on" d="M12.5 12.5h5v5h-5zM18.5 12.5h5v5h-5zM30.5 12.5h5v5h-5zM42.5 12.5h5v5h-5zM18.5 18.5h5v5h-5zM30.5 18.5h5v5h-5zM42.5 18.5h5v5h-5zM18.5 24.5h5v5h-5zM30.5 24.5h5v5h-5zM42.5 24.5h5v5h-5zM12.5 30.5h5v5h-5zM18.5 30.5h5v5h-5zM24.5 30.5h5v5h-5zM30.5 30.5h5v5h-5zM36.5 30.5h5v5h-5zM42.5 30.5h5v5h-5zM48.5 30.5h5v5h-5zM18.5 36.5h5v5h-5zM30.5 36.5h5v5h-5zM42.5 36.5h5v5h-5zM18.5 42.5h5v5h-5zM30.5 42.5h5v5h-5zM42.5 42.5h5v5h-5zM18.5 48.5h5v5h-5zM30.5 48.5h5v5h-5zM42.5 48.5h5v5h-5zM12.5 54.5h5v5h-5zM18.5 54.5h5v5h-5zM24.5 54.5h5v5h-5zM30.5 54.5h5v5h-5zM36.5 54.5h5v5h-5zM42.5 54.5h5v5h-5zM48.5 54.5h5v5h-5z"/></svg><h3>Gate</h3><p>One app for locks, gates and visitor codes that expire.</p></li>
-    <li><svg viewBox="0 0 66 66" width="66" height="66" aria-hidden="true"><path class="off" d="M2.5 2.5h1v1h-1zM8.5 2.5h1v1h-1zM14.5 2.5h1v1h-1zM20.5 2.5h1v1h-1zM26.5 2.5h1v1h-1zM32.5 2.5h1v1h-1zM38.5 2.5h1v1h-1zM44.5 2.5h1v1h-1zM50.5 2.5h1v1h-1zM56.5 2.5h1v1h-1zM62.5 2.5h1v1h-1zM2.5 8.5h1v1h-1zM8.5 8.5h1v1h-1zM14.5 8.5h1v1h-1zM20.5 8.5h1v1h-1zM26.5 8.5h1v1h-1zM32.5 8.5h1v1h-1zM62.5 8.5h1v1h-1zM2.5 14.5h1v1h-1zM8.5 14.5h1v1h-1zM14.5 14.5h1v1h-1zM20.5 14.5h1v1h-1zM26.5 14.5h1v1h-1zM62.5 14.5h1v1h-1zM2.5 20.5h1v1h-1zM26.5 20.5h1v1h-1zM56.5 20.5h1v1h-1zM62.5 20.5h1v1h-1zM2.5 26.5h1v1h-1zM32.5 26.5h1v1h-1zM44.5 26.5h1v1h-1zM50.5 26.5h1v1h-1zM56.5 26.5h1v1h-1zM62.5 26.5h1v1h-1zM2.5 32.5h1v1h-1zM8.5 32.5h1v1h-1zM32.5 32.5h1v1h-1zM44.5 32.5h1v1h-1zM50.5 32.5h1v1h-1zM56.5 32.5h1v1h-1zM62.5 32.5h1v1h-1zM2.5 38.5h1v1h-1zM8.5 38.5h1v1h-1zM14.5 38.5h1v1h-1zM20.5 38.5h1v1h-1zM44.5 38.5h1v1h-1zM50.5 38.5h1v1h-1zM56.5 38.5h1v1h-1zM62.5 38.5h1v1h-1zM2.5 44.5h1v1h-1zM8.5 44.5h1v1h-1zM14.5 44.5h1v1h-1zM20.5 44.5h1v1h-1zM26.5 44.5h1v1h-1zM38.5 44.5h1v1h-1zM44.5 44.5h1v1h-1zM50.5 44.5h1v1h-1zM56.5 44.5h1v1h-1zM62.5 44.5h1v1h-1zM2.5 50.5h1v1h-1zM8.5 50.5h1v1h-1zM14.5 50.5h1v1h-1zM20.5 50.5h1v1h-1zM26.5 50.5h1v1h-1zM38.5 50.5h1v1h-1zM44.5 50.5h1v1h-1zM50.5 50.5h1v1h-1zM56.5 50.5h1v1h-1zM62.5 50.5h1v1h-1zM2.5 62.5h1v1h-1zM14.5 62.5h1v1h-1zM26.5 62.5h1v1h-1zM38.5 62.5h1v1h-1zM50.5 62.5h1v1h-1zM62.5 62.5h1v1h-1z"/><path d="M36.5 6.5h5v5h-5zM42.5 6.5h5v5h-5zM48.5 6.5h5v5h-5zM54.5 6.5h5v5h-5zM30.5 12.5h5v5h-5zM36.5 12.5h5v5h-5zM42.5 12.5h5v5h-5zM48.5 12.5h5v5h-5zM54.5 12.5h5v5h-5zM6.5 18.5h5v5h-5zM12.5 18.5h5v5h-5zM18.5 18.5h5v5h-5zM30.5 18.5h5v5h-5zM36.5 18.5h5v5h-5zM42.5 18.5h5v5h-5zM48.5 18.5h5v5h-5zM6.5 24.5h5v5h-5zM12.5 24.5h5v5h-5zM18.5 24.5h5v5h-5zM24.5 24.5h5v5h-5zM36.5 24.5h5v5h-5zM12.5 30.5h5v5h-5zM18.5 30.5h5v5h-5zM24.5 30.5h5v5h-5zM36.5 30.5h5v5h-5zM24.5 36.5h5v5h-5zM30.5 36.5h5v5h-5zM36.5 36.5h5v5h-5zM30.5 42.5h5v5h-5zM30.5 48.5h5v5h-5z"/><path class="on" d="M0.5 54.5h5v5h-5zM6.5 54.5h5v5h-5zM12.5 54.5h5v5h-5zM18.5 54.5h5v5h-5zM24.5 54.5h5v5h-5zM30.5 54.5h5v5h-5zM36.5 54.5h5v5h-5zM42.5 54.5h5v5h-5zM48.5 54.5h5v5h-5zM54.5 54.5h5v5h-5zM60.5 54.5h5v5h-5zM6.5 60.5h5v5h-5zM18.5 60.5h5v5h-5zM30.5 60.5h5v5h-5zM42.5 60.5h5v5h-5zM54.5 60.5h5v5h-5z"/></svg><h3>Green</h3><p>Irrigation that follows soil moisture and skips rainy days.</p></li>
-    <li><svg viewBox="0 0 66 66" width="66" height="66" aria-hidden="true"><path class="off" d="M2.5 2.5h1v1h-1zM8.5 2.5h1v1h-1zM14.5 2.5h1v1h-1zM20.5 2.5h1v1h-1zM26.5 2.5h1v1h-1zM32.5 2.5h1v1h-1zM38.5 2.5h1v1h-1zM44.5 2.5h1v1h-1zM50.5 2.5h1v1h-1zM56.5 2.5h1v1h-1zM62.5 2.5h1v1h-1zM2.5 8.5h1v1h-1zM8.5 8.5h1v1h-1zM14.5 8.5h1v1h-1zM20.5 8.5h1v1h-1zM44.5 8.5h1v1h-1zM50.5 8.5h1v1h-1zM56.5 8.5h1v1h-1zM62.5 8.5h1v1h-1zM2.5 14.5h1v1h-1zM62.5 14.5h1v1h-1zM2.5 20.5h1v1h-1zM8.5 20.5h1v1h-1zM14.5 20.5h1v1h-1zM20.5 20.5h1v1h-1zM26.5 20.5h1v1h-1zM32.5 20.5h1v1h-1zM38.5 20.5h1v1h-1zM44.5 20.5h1v1h-1zM50.5 20.5h1v1h-1zM56.5 20.5h1v1h-1zM62.5 20.5h1v1h-1zM2.5 26.5h1v1h-1zM8.5 26.5h1v1h-1zM56.5 26.5h1v1h-1zM62.5 26.5h1v1h-1zM2.5 32.5h1v1h-1zM8.5 32.5h1v1h-1zM20.5 32.5h1v1h-1zM26.5 32.5h1v1h-1zM32.5 32.5h1v1h-1zM38.5 32.5h1v1h-1zM44.5 32.5h1v1h-1zM56.5 32.5h1v1h-1zM62.5 32.5h1v1h-1zM2.5 38.5h1v1h-1zM8.5 38.5h1v1h-1zM20.5 38.5h1v1h-1zM26.5 38.5h1v1h-1zM32.5 38.5h1v1h-1zM38.5 38.5h1v1h-1zM44.5 38.5h1v1h-1zM56.5 38.5h1v1h-1zM62.5 38.5h1v1h-1zM2.5 44.5h1v1h-1zM8.5 44.5h1v1h-1zM56.5 44.5h1v1h-1zM62.5 44.5h1v1h-1zM2.5 50.5h1v1h-1zM8.5 50.5h1v1h-1zM56.5 50.5h1v1h-1zM62.5 50.5h1v1h-1zM2.5 56.5h1v1h-1zM8.5 56.5h1v1h-1zM56.5 56.5h1v1h-1zM62.5 56.5h1v1h-1zM2.5 62.5h1v1h-1zM8.5 62.5h1v1h-1zM56.5 62.5h1v1h-1zM62.5 62.5h1v1h-1z"/><path d="M24.5 6.5h5v5h-5zM30.5 6.5h5v5h-5zM36.5 6.5h5v5h-5zM6.5 12.5h5v5h-5zM12.5 12.5h5v5h-5zM18.5 12.5h5v5h-5zM24.5 12.5h5v5h-5zM30.5 12.5h5v5h-5zM36.5 12.5h5v5h-5zM42.5 12.5h5v5h-5zM48.5 12.5h5v5h-5zM54.5 12.5h5v5h-5zM12.5 24.5h5v5h-5zM18.5 24.5h5v5h-5zM24.5 24.5h5v5h-5zM30.5 24.5h5v5h-5zM36.5 24.5h5v5h-5zM42.5 24.5h5v5h-5zM48.5 24.5h5v5h-5zM12.5 30.5h5v5h-5zM48.5 30.5h5v5h-5zM12.5 36.5h5v5h-5zM48.5 36.5h5v5h-5zM12.5 42.5h5v5h-5zM48.5 42.5h5v5h-5zM12.5 48.5h5v5h-5zM48.5 48.5h5v5h-5zM12.5 54.5h5v5h-5zM48.5 54.5h5v5h-5zM12.5 60.5h5v5h-5zM18.5 60.5h5v5h-5zM24.5 60.5h5v5h-5zM30.5 60.5h5v5h-5zM36.5 60.5h5v5h-5zM42.5 60.5h5v5h-5zM48.5 60.5h5v5h-5z"/><path class="on" d="M18.5 42.5h5v5h-5zM24.5 42.5h5v5h-5zM30.5 42.5h5v5h-5zM36.5 42.5h5v5h-5zM42.5 42.5h5v5h-5zM18.5 48.5h5v5h-5zM24.5 48.5h5v5h-5zM30.5 48.5h5v5h-5zM36.5 48.5h5v5h-5zM42.5 48.5h5v5h-5zM18.5 54.5h5v5h-5zM24.5 54.5h5v5h-5zM30.5 54.5h5v5h-5zM36.5 54.5h5v5h-5zM42.5 54.5h5v5h-5z"/></svg><h3>Civic</h3><p>Bin levels, air quality and water flow for municipal sites.</p></li>
-    <li><svg viewBox="0 0 66 66" width="66" height="66" aria-hidden="true"><path class="off" d="M2.5 2.5h1v1h-1zM8.5 2.5h1v1h-1zM14.5 2.5h1v1h-1zM20.5 2.5h1v1h-1zM26.5 2.5h1v1h-1zM32.5 2.5h1v1h-1zM38.5 2.5h1v1h-1zM44.5 2.5h1v1h-1zM50.5 2.5h1v1h-1zM56.5 2.5h1v1h-1zM62.5 2.5h1v1h-1zM2.5 8.5h1v1h-1zM62.5 8.5h1v1h-1zM2.5 14.5h1v1h-1zM14.5 14.5h1v1h-1zM20.5 14.5h1v1h-1zM26.5 14.5h1v1h-1zM32.5 14.5h1v1h-1zM38.5 14.5h1v1h-1zM44.5 14.5h1v1h-1zM50.5 14.5h1v1h-1zM62.5 14.5h1v1h-1zM2.5 20.5h1v1h-1zM14.5 20.5h1v1h-1zM32.5 20.5h1v1h-1zM50.5 20.5h1v1h-1zM62.5 20.5h1v1h-1zM2.5 26.5h1v1h-1zM14.5 26.5h1v1h-1zM20.5 26.5h1v1h-1zM26.5 26.5h1v1h-1zM32.5 26.5h1v1h-1zM38.5 26.5h1v1h-1zM44.5 26.5h1v1h-1zM50.5 26.5h1v1h-1zM62.5 26.5h1v1h-1zM2.5 32.5h1v1h-1zM14.5 32.5h1v1h-1zM32.5 32.5h1v1h-1zM50.5 32.5h1v1h-1zM62.5 32.5h1v1h-1zM2.5 38.5h1v1h-1zM14.5 38.5h1v1h-1zM20.5 38.5h1v1h-1zM26.5 38.5h1v1h-1zM32.5 38.5h1v1h-1zM38.5 38.5h1v1h-1zM44.5 38.5h1v1h-1zM50.5 38.5h1v1h-1zM62.5 38.5h1v1h-1zM2.5 44.5h1v1h-1zM14.5 44.5h1v1h-1zM32.5 44.5h1v1h-1zM50.5 44.5h1v1h-1zM62.5 44.5h1v1h-1zM2.5 50.5h1v1h-1zM14.5 50.5h1v1h-1zM20.5 50.5h1v1h-1zM26.5 50.5h1v1h-1zM32.5 50.5h1v1h-1zM38.5 50.5h1v1h-1zM44.5 50.5h1v1h-1zM50.5 50.5h1v1h-1zM62.5 50.5h1v1h-1zM2.5 56.5h1v1h-1zM62.5 56.5h1v1h-1zM2.5 62.5h1v1h-1zM8.5 62.5h1v1h-1zM14.5 62.5h1v1h-1zM20.5 62.5h1v1h-1zM26.5 62.5h1v1h-1zM32.5 62.5h1v1h-1zM38.5 62.5h1v1h-1zM44.5 62.5h1v1h-1zM50.5 62.5h1v1h-1zM56.5 62.5h1v1h-1zM62.5 62.5h1v1h-1z"/><path d="M6.5 6.5h5v5h-5zM12.5 6.5h5v5h-5zM18.5 6.5h5v5h-5zM24.5 6.5h5v5h-5zM30.5 6.5h5v5h-5zM36.5 6.5h5v5h-5zM42.5 6.5h5v5h-5zM48.5 6.5h5v5h-5zM54.5 6.5h5v5h-5zM6.5 12.5h5v5h-5zM54.5 12.5h5v5h-5zM6.5 18.5h5v5h-5zM36.5 18.5h5v5h-5zM42.5 18.5h5v5h-5zM54.5 18.5h5v5h-5zM6.5 24.5h5v5h-5zM54.5 24.5h5v5h-5zM6.5 30.5h5v5h-5zM18.5 30.5h5v5h-5zM24.5 30.5h5v5h-5zM54.5 30.5h5v5h-5zM6.5 36.5h5v5h-5zM54.5 36.5h5v5h-5zM6.5 42.5h5v5h-5zM54.5 42.5h5v5h-5zM6.5 48.5h5v5h-5zM54.5 48.5h5v5h-5zM6.5 54.5h5v5h-5zM12.5 54.5h5v5h-5zM18.5 54.5h5v5h-5zM24.5 54.5h5v5h-5zM30.5 54.5h5v5h-5zM36.5 54.5h5v5h-5zM42.5 54.5h5v5h-5zM48.5 54.5h5v5h-5zM54.5 54.5h5v5h-5z"/><path class="on" d="M18.5 18.5h5v5h-5zM24.5 18.5h5v5h-5zM36.5 30.5h5v5h-5zM42.5 30.5h5v5h-5zM18.5 42.5h5v5h-5zM24.5 42.5h5v5h-5zM36.5 42.5h5v5h-5zM42.5 42.5h5v5h-5z"/></svg><h3>Campus</h3><p>Office cooling that responds to who is in the building.</p></li>
+<section class="band dusk" id="team">
+  <h2>Built by two people who have put IoT in the ground.</h2>
+  <p>We co-built <a href="https://farm21.in">Farm21</a>, from its sensor networks to a working deployment, and one of us has worked inside a UAE smart-city team.</p>
+  <ul class="people">
+    <li><h3>Johan Sebastian</h3><p>Product and engineering</p></li>
+    <li><h3>Gautam Kumar Singh</h3><p>Technology and integrations</p></li>
   </ul>
 </section>
 
-<section class="split wrap" id="questions">
-  <h2>Questions.</h2>
-  <div>
-    <details><summary>What exists today?</summary><p>AQUA is in development under CWRDM HYDRONIS. The other modules are concepts we are validating with operators.</p></details>
-    <details><summary>Do I have to replace my devices?</summary><p>No. We connect the devices you have, and add hardware only where nothing is installed.</p></details>
-    <details><summary>How is this different from my vendors?</summary><p>Tiotai is designed to sit above them. Integrators install, cloud platforms store data, and Tiotai runs the day-to-day operations between them.</p></details>
-    <details><summary>How will it be priced?</summary><p>A one-time setup fee, then a monthly fee per device. We are still testing price levels with operators.</p></details>
-    <details><summary>Is it only for villas?</summary><p>Villa communities are where we start. The same system could later serve facilities, energy and municipal sites.</p></details>
+<section class="waitlist" id="waitlist">
+  <h2>Run your whole portfolio from one place.</h2>
+  <div class="waitlist-panel">
+    <p class="big">We are starting with a small number of design partners. Operators ready to pilot go first.</p>
+    <form id="join" novalidate>
+      <label class="sr" for="email">Email</label>
+      <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@company.com" required aria-describedby="form-status">
+      <div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
+      <button class="btn" type="submit">Join the waitlist</button>
+    </form>
+
+    <div class="place" id="place" tabindex="-1" hidden>
+      <p class="place-number" id="place-number"></p>
+      <p id="place-tier"></p>
+      <p class="share"><label for="share-link">Your referral link. Each person who joins with it moves you up.</label>
+        <span><input id="share-link" readonly><button class="btn" type="button" id="share-copy">Copy</button></span></p>
+    </div>
+
+    <form id="details" hidden>
+      <h3>Move up the list</h3>
+      <p >Optional. Property managers with 50 or more units who are open to a pilot go first.</p>
+      <div class="fields">
+        <p><label for="name">Name</label><input id="name" name="name" autocomplete="name" maxlength="120"></p>
+        <p><label for="company">Company</label><input id="company" name="company" autocomplete="organization" maxlength="120"></p>
+        <p><label for="role">Role</label><select id="role" name="role"><option value="">Choose one</option><option value="manager">Property manager</option><option value="owner">Owner or developer</option><option value="facilities">Facilities or maintenance</option><option value="homeowner">Homeowner</option><option value="other">Something else</option></select></p>
+        <p><label for="units">Units you manage</label><input id="units" name="units" type="number" inputmode="numeric" min="0" max="1000000"></p>
+        <p><label for="city">City</label><input id="city" name="city" autocomplete="address-level2" maxlength="80"></p>
+        <p><label for="systems">Systems or apps you use now</label><input id="systems" name="systems" maxlength="500"></p>
+      </div>
+      <fieldset><legend>Open to a pilot in the next 3 months?</legend>
+        <label><input type="radio" name="pilot" value="yes"> Yes</label><label><input type="radio" name="pilot" value="no"> Not yet</label></fieldset>
+      <button class="btn" type="submit">Save and move up</button>
+    </form>
+
+    <p id="form-status" role="status"></p>
+    <noscript><p>This form needs JavaScript. You can email johan@tiotai.com instead.</p></noscript>
+    <p class="note" id="privacy">We keep what you enter here to contact you about Tiotai and to decide who goes first. To be removed, write to <a href="mailto:johan@tiotai.com">johan@tiotai.com</a>.</p>
   </div>
 </section>
-
-<section class="waitlist wrap" id="waitlist">
-  <h2>Join the waitlist.</h2>
-  <p>We will write when there is something for you to try.</p>
-  <form id="waitlist-form" novalidate>
-    <label class="sr" for="email">Email</label>
-    <input id="email" name="email" type="email" autocomplete="email" maxlength="254" placeholder="you@community.com" required aria-describedby="form-status">
-    <div class="trap" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" type="text" tabindex="-1" autocomplete="off"></div>
-    <button class="btn" type="submit">Join</button>
-  </form>
-  <p id="form-status" role="status"></p>
-  <noscript><p>This form needs JavaScript. You can email johan@tiotai.com instead.</p></noscript>
-  <p class="note">We keep only your email, to contact you about Tiotai. To be removed, write to <a href="mailto:johan@tiotai.com">johan@tiotai.com</a>. Investor or partner? <a href="mailto:johan@tiotai.com?subject=Request%20for%20Tiotai%20Pitch%20Deck">Request the pitch deck</a>.</p>
-</section>
-
+<dl class="tiers">
+  <div><dt>Design partners go first</dt><dd>Property managers with 50 or more units who are ready to pilot. The pilot is free, with a direct line to the founders and a say in what we build.</dd></div>
+  <div><dt>Then priority access</dt><dd>Any property manager, anyone who adds their details, and anyone referred. Early pricing is discounted.</dd></div>
+  <div><dt>Then everyone else</dt><dd>Updates now, and access when we open up.</dd></div>
+</dl>
 </main>
 
-<section class="agent wrap" id="agent" aria-label="Plain text for AI agents" tabindex="-1" hidden>
+<section class="agent" id="agent" aria-label="Plain text for AI agents" tabindex="-1" hidden>
   <p class="note">This is what AI agents read. Fetch it directly at <a href="./llms.txt">/llms.txt</a>. <button type="button" id="copy">Copy text</button></p>
   <pre></pre>
 </section>
 
-<footer class="wrap">
-  <p>© 2026 Tiotai</p>
+<footer>
+  <p>© 2026 Tiotai, Abu Dhabi</p>
   <nav aria-label="Footer">
-    <a href="./aqua/">AQUA dashboard</a>
+    <a href="#privacy">Privacy</a>
+    <a href="#safety">Security</a>
     <a href="./llms.txt">llms.txt</a>
     <a href="mailto:johan@tiotai.com">johan@tiotai.com</a>
-    <a href="https://unsplash.com">Photos: Unsplash</a>
   </nav>
 </footer>
 

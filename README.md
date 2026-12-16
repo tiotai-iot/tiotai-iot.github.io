@@ -5,10 +5,12 @@ The Tiotai homepage (Vite, plain HTML/CSS and one script) and the small service 
 ```
 index.html          the homepage
 src/site.css        its styles
-src/site.js         photos redrawn as squares, the tank scene, agent mode, the waitlist form
+src/scene.js        the 3D community (three.js)
+src/story.js        what happens as you scroll, and the scripted demo
+src/site.js         agent mode, the waitlist forms
 public/llms.txt     plain text for AI agents, also shown by the Agent switch (/?mode=agent)
-public/aqua/        the AQUA dashboard
-waitlist/           the n8n workflow behind the form, and a standalone version for local use
+public/aqua/        the earlier AQUA dashboard, published but no longer linked
+waitlist/           the rules and n8n workflow behind the forms, and a local stand-in
 ```
 
 `old/homepage/` is the homepage this one replaced. `old/index.html` and `testing/` are earlier drafts. None of them are published.
@@ -23,7 +25,7 @@ npm run dev        # http://localhost:5173
 To try the form locally, run the waitlist beside it:
 
 ```bash
-cd waitlist && PORT=5055 ALLOW_ORIGIN=http://localhost:5173 npm start
+cd waitlist && npm start
 ```
 
 Pushing to `main` builds the site and publishes it to GitHub Pages.
@@ -41,17 +43,19 @@ Then commit and push to `main`.
 Signups go to n8n on the home server, through the workflow in `waitlist/n8n-workflow.json`:
 
 1. In n8n, create a workflow, choose "Import from file" and pick that file. Then publish it.
-2. It makes a data table called "Tiotai waitlist" on the first signup and saves each email once.
-3. Set `VITE_WAITLIST_URL` in `.env.production` to `https://<your-n8n-address>/webhook/tiotai` and publish the site.
+2. It makes a data table called "Tiotai priority waitlist" on the first signup and saves each email once.
+3. `VITE_WAITLIST_URL` in `.env.production` is `https://<your-n8n-address>/webhook/tiotai`. The site posts to `/priority` under it.
+
+Publish the workflow before the site, or the form will fail. The previous homepage uses a separate workflow
+(`/join`) and table ("Tiotai waitlist"), so keep that one if you may roll back.
+
+The rules for tiers, places and referrals are in `waitlist/logic.js`. After changing them, rebuild and import again:
+
+```bash
+cd waitlist && npm run build && npm test
+```
+
+Sort the table by `score` to see who is most ready. The `tier` and `score` columns are updated when that person, or
+someone they referred, signs up. To remove someone, delete their row.
 
 n8n needs a public HTTPS address. The workflow only lets browsers on `https://tiotai.com` read its answers.
-To remove someone, delete their row from the table.
-
-`waitlist/server.js` is a standalone version of the same thing, not in use. Run it locally to try the form.
-
-## Photographs
-
-Both are stand-ins from Unsplash, to replace with Tiotai's own:
-
-- `public/img/hero.webp`: [Chris Grant](https://unsplash.com/photos/8BE6pb8x2Vg)
-- `public/img/aqua.webp`: [Nathália Arantes](https://unsplash.com/photos/c95U5AbZ79g)
